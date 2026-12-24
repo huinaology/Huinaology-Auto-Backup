@@ -98,17 +98,18 @@ const YEAR_DATA = {
         { t: '청명', s: '2026-04-05', cat: 'term' },
         { t: '한식', s: '2026-04-06', cat: 'term' },
         { t: '곡우', s: '2026-04-20', cat: 'term' },
-        { t: '근로자의 날', s: '2026-05-01', cat: 'holiday' },
+        { t: '노동절', s: '2026-05-01', cat: 'holiday' },
         { t: '어린이날', s: '2026-05-05', cat: 'holiday' },
         { t: '어버이날', s: '2026-05-08', cat: 'other' },
         { t: '소만', s: '2026-05-21', cat: 'term' },
         { t: '부처님 오신날', s: '2026-05-24', e: '2026-05-25', cat: 'holiday' },
+        { t: '지방선거일', s: '2026-06-03', cat: 'holiday' },
         { t: '현충일', s: '2026-06-06', cat: 'holiday' },
         { t: '단오', s: '2026-06-19', cat: 'term' },
         { t: '하지', s: '2026-06-21', cat: 'term' },
         { t: '소서', s: '2026-07-07', cat: 'term' },
         { t: '초복', s: '2026-07-15', cat: 'term' },
-        { t: '제헌절', s: '2026-07-17', cat: 'other' },
+        { t: '제헌절', s: '2026-07-17', cat: 'holiday' },
         { t: '중복', s: '2026-07-25', cat: 'term' },
         { t: '입추', s: '2026-08-07', cat: 'term' },
         { t: '말복', s: '2026-08-14', cat: 'term' },
@@ -127,6 +128,53 @@ const YEAR_DATA = {
         { t: '대설', s: '2026-12-07', cat: 'term' },
         { t: '동지', s: '2026-12-22', cat: 'term' },
         { t: '크리스마스', s: '2026-12-25', cat: 'holiday' },
+    ],
+    2027: [
+        { t: '신정', s: '2027-01-01', cat: 'holiday' },
+        { t: '소한', s: '2027-01-05', cat: 'term' },
+        { t: '대한', s: '2027-01-20', cat: 'term' },
+        { t: '입춘', s: '2027-02-04', cat: 'term' },
+        { t: '구정', s: '2027-02-06', e: '2027-02-09', cat: 'holiday' },
+        { t: '우수', s: '2027-02-19', cat: 'term' },
+        { t: '삼일절', s: '2027-03-01', cat: 'holiday' },
+        { t: '경칩', s: '2027-03-06', cat: 'term' },
+        { t: '춘분', s: '2027-03-21', cat: 'term' },
+        { t: '식목일', s: '2027-04-05', cat: 'other' },
+        { t: '청명', s: '2027-04-05', cat: 'term' },
+        { t: '한식', s: '2027-04-06', cat: 'term' },
+        { t: '곡우', s: '2027-04-20', cat: 'term' },
+        { t: '노동절', s: '2027-05-01', e: '2027-05-03', cat: 'holiday' },
+        { t: '어린이날', s: '2027-05-05', cat: 'holiday' },
+        { t: '입하', s: '2027-05-06', cat: 'term' },
+        { t: '어버이날', s: '2027-05-08', cat: 'other' },
+        { t: '부처님 오신날', s: '2027-05-13', cat: 'holiday' },
+        { t: '소만', s: '2027-05-21', cat: 'term' },
+        { t: '현충일', s: '2027-06-06', cat: 'holiday' },
+        { t: '망종', s: '2027-06-06', cat: 'term' },
+        { t: '단오', s: '2027-06-09', cat: 'term' },
+        { t: '하지', s: '2027-06-21', cat: 'term' },
+        { t: '소서', s: '2027-07-07', cat: 'term' },
+        { t: '제헌절', s: '2027-07-17', e: '2027-07-19', cat: 'holiday' },
+        { t: '초복', s: '2027-07-20', cat: 'term' },
+        { t: '대서', s: '2027-07-23', cat: 'term' },
+        { t: '중복', s: '2027-07-30', cat: 'term' },
+        { t: '입추', s: '2027-08-08', cat: 'term' },
+        { t: '말복', s: '2027-08-09', cat: 'term' },
+        { t: '광복절', s: '2027-08-15', e: '2027-08-16', cat: 'holiday' },
+        { t: '처서', s: '2027-08-23', cat: 'term' },
+        { t: '백로', s: '2027-09-08', cat: 'term' },
+        { t: '추석', s: '2027-09-14', e: '2027-09-16', cat: 'holiday' },
+        { t: '추분', s: '2027-09-23', cat: 'term' },
+        { t: '개천절', s: '2027-10-03', e: '2027-10-04', cat: 'holiday' },
+        { t: '한로', s: '2027-10-08', cat: 'term' },
+        { t: '한글날', s: '2027-10-09', e: '2027-10-11', cat: 'holiday' },
+        { t: '상강', s: '2027-10-24', cat: 'term' },
+        { t: '할로윈', s: '2027-10-31', cat: 'other' },
+        { t: '입동', s: '2027-11-08', cat: 'term' },
+        { t: '소설', s: '2027-11-22', cat: 'term' },
+        { t: '대설', s: '2027-12-07', cat: 'term' },
+        { t: '동지', s: '2027-12-22', cat: 'term' },
+        { t: '크리스마스', s: '2027-12-25', e: '2027-12-27', cat: 'holiday' },
     ]
 };
 
@@ -135,20 +183,34 @@ const FIXED_ITEMS = [
     { t: '신정', md: '01-01', cat: 'holiday' },
     { t: '삼일절', md: '03-01', cat: 'holiday' },
     { t: '식목일', md: '04-05', cat: 'other' },
-    { t: '근로자의 날', md: '05-01', cat: 'holiday' },
+    { t: '노동절', md: '05-01', cat: 'holiday' },
     { t: '어린이날', md: '05-05', cat: 'holiday' },
     { t: '어버이날', md: '05-08', cat: 'other' },
     { t: '현충일', md: '06-06', cat: 'holiday' },
-    { t: '제헌절', md: '07-17', cat: 'other' },
+    { t: '제헌절', md: '07-17', cat: 'holiday' },
     { t: '광복절', md: '08-15', cat: 'holiday' },
     { t: '개천절', md: '10-03', cat: 'holiday' },
     { t: '한글날', md: '10-09', cat: 'holiday' },
     { t: '할로윈', md: '10-31', cat: 'other' },
     { t: '크리스마스', md: '12-25', cat: 'holiday' },
 ];
-// 대체공휴일 대상(국경일 4개 + 어린이날 + 부처님오신날 + 크리스마스)
-// 신정 / 현충일 / 근로자의날 은 대체공휴일 대상이 아님
-const SUB_HOLIDAY_ELIGIBLE = new Set(['삼일절', '어린이날', '광복절', '개천절', '한글날', '크리스마스']);
+// 대체공휴일 대상(국경일 + 노동절 + 어린이날 + 부처님오신날 + 크리스마스)
+// 신정 / 현충일 은 대체공휴일 대상이 아님
+const SUB_HOLIDAY_ELIGIBLE = new Set(['삼일절', '노동절', '어린이날', '제헌절', '광복절', '개천절', '한글날', '크리스마스']);
+
+// 같은 날을 가리키는 다른 이름(이전 버전·KASI API 이름) → 표에서 쓰는 이름
+const NAME_ALIASES = {
+    '근로자의 날': '노동절', '근로자의날': '노동절', '설날': '구정', '1월1일': '신정', '1월 1일': '신정',
+    '3·1절': '삼일절', '3.1절': '삼일절', '기독탄신일': '크리스마스', '부처님오신날': '부처님 오신날',
+    '전국동시지방선거': '지방선거일',
+};
+const canonicalName = (title) => NAME_ALIASES[title] || title;
+// 대체공휴일은 한 해에 여러 건이라 날짜까지 합쳐야 구분된다.
+const itemKey = (title, start) => title.startsWith('대체공휴일') ? `${title}@${start}` : canonicalName(title);
+
+// 이 생성기가 붙인 아이콘인지 (덮어쓰기에서 사용자가 직접 만든 일정을 지우지 않기 위한 표식)
+const GENERATOR_ICON_KEYS = new Set(Object.values(ICONS).map(i => i.type === 'emoji' ? i.emoji : i.external.url));
+const isGeneratorIcon = (icon) => !!icon && GENERATOR_ICON_KEYS.has(icon.type === 'emoji' ? icon.emoji : icon.external?.url);
 
 // 24절기 + 한식 (평년 기준 근사치 - 해마다 최대 ±1일 오차 가능)
 const TERM_ITEMS = [
@@ -239,21 +301,12 @@ async function computeYear(year) {
     const usedDates = new Set();
     const warnings = [];
 
-    // 근로자의 날: API 대상이 아니므로 항상 고정 계산.
-    const laborDay = FIXED_ITEMS.find(f => f.t === '근로자의 날');
-    if (laborDay) {
-        const dt = DateTime.fromISO(`${year}-${laborDay.md}`);
-        items.push({ t: laborDay.t, s: dt.toISODate(), cat: laborDay.cat });
-        usedDates.add(dt.toISODate());
-    }
-
-    // "다른 뭔가"(식목일/어버이날/제헌절/할로윈)는 법정공휴일이 아니라 이 API 대상이
+    // "다른 뭔가"(식목일/어버이날/할로윈)는 법정공휴일이 아니라 이 API 대상이
     // 아니므로 항상 고정 날짜로 생성한다.
     FIXED_ITEMS.forEach(f => {
         if (f.cat !== 'other') return;
         const dt = DateTime.fromISO(`${year}-${f.md}`);
-        items.push({ t: f.t, s: dt.toISODate(), cat: f.cat });
-        usedDates.add(dt.toISODate());
+        items.push({ t: f.t, s: dt.toISODate(), cat: f.cat }); // 휴일이 아니므로 usedDates 에 넣지 않는다
     });
 
     // ---- 법정공휴일(신정/설날/삼일절/어린이날/현충일/광복절/추석/개천절/한글날/
@@ -272,7 +325,27 @@ async function computeYear(year) {
         byName.forEach((dates, name) => {
             dates.sort();
             dates.forEach(d => usedDates.add(d));
-            items.push({ t: name, s: dates[0], e: dates.length > 1 ? dates[dates.length - 1] : undefined, cat: 'holiday' });
+            const runs = []; // 연달은 날짜끼리만 한 건으로
+            dates.forEach(d => {
+                const last = runs[runs.length - 1];
+                if (last && DateTime.fromISO(last[1]).plus({ days: 1 }).toISODate() === d) last[1] = d;
+                else runs.push([d, d]);
+            });
+            runs.forEach(([s, e]) => items.push({ t: name, s, e: e !== s ? e : undefined, cat: 'holiday' }));
+        });
+        // 노동절·제헌절은 API 응답에 없으면 고정 날짜(+주말이면 대체공휴일)로 채운다.
+        const have = new Set(items.map(it => canonicalName(it.t)));
+        ['노동절', '제헌절'].forEach(name => {
+            if (have.has(name)) return;
+            const f = FIXED_ITEMS.find(x => x.t === name);
+            const dt = DateTime.fromISO(`${year}-${f.md}`);
+            const item = { t: name, s: dt.toISODate(), cat: 'holiday' };
+            usedDates.add(item.s);
+            if (year >= 2026 && (dt.weekday === 6 || dt.weekday === 7)) {
+                const monday = dt.plus({ days: 8 - dt.weekday }).toISODate();
+                if (!usedDates.has(monday)) { item.e = monday; usedDates.add(monday); }
+            }
+            items.push(item);
         });
         if (byName.size === 0) warnings.push(`⚠️ ${year}년 법정공휴일 정보를 KASI API 응답에서 찾지 못했습니다.`);
     } else {
@@ -281,7 +354,7 @@ async function computeYear(year) {
         else warnings.push(`ℹ️ KASI_API_KEY가 설정되지 않아 법정공휴일(대체공휴일 포함)·설날·추석·부처님오신날은 고정 날짜 계산 방식으로 대체됩니다. YEAR_DATA에 정확한 날짜를 직접 추가하거나, KASI_API_KEY를 등록하면 자동으로 정확하게 채워집니다.`);
 
         FIXED_ITEMS.forEach(f => {
-            if (f.cat !== 'holiday') return; // 근로자의 날은 이미 위에서 추가함
+            if (f.cat !== 'holiday') return;
             const dt = DateTime.fromISO(`${year}-${f.md}`);
             usedDates.add(dt.toISODate());
             items.push({ t: f.t, s: dt.toISODate(), cat: f.cat, _dt: dt });
@@ -471,6 +544,9 @@ module.exports = async (req, res) => {
       return res.status(401).json({ success: false, error: "⛔ 접근 권한이 없습니다." });
   }
 
+  // 지우는 동작은 POST 로만 받는다
+  const overwrite = req.method === 'POST' && req.query.overwrite === '1';
+
   const targetYear = parseInt(year);
   if (!targetYear || targetYear < 2000 || targetYear > 2100) {
       return res.status(400).json({ success: false, error: "연도를 올바르게 지정해주세요." });
@@ -595,7 +671,8 @@ module.exports = async (req, res) => {
       }
 
       // 같은 해에 이미 만들어진 제목은 건너뛴다 (중복 방지). 각 관계 속성이 비어있는지도 같이 기록.
-      const existingMap = new Map(); // title -> { id, empty: {propName: true/false} }
+      const existingMap = new Map(); // itemKey -> { id, empty: {propName: true/false} }
+      const generatedMap = new Map(); // itemKey -> [{ id, title, start }] 생성기가 만든 항목 (덮어쓰기 대상)
       const trackedProps = [contentsProp, backupProp, yearCheckProp, monthCheckProp, weekCheckProp].filter(Boolean);
       {
           let hasMore = true; let cursor = undefined;
@@ -613,17 +690,35 @@ module.exports = async (req, res) => {
                       const pv = p.properties[propName];
                       empty[propName] = !(pv && pv.relation && pv.relation.length > 0);
                   });
-                  existingMap.set(t, { id: p.id, empty });
+                  const start = getSafeDateRange(p.properties[schedProp])?.start;
+                  const key = itemKey(t, start);
+                  if (overwrite && isGeneratorIcon(p.icon)) {
+                      if (!generatedMap.has(key)) generatedMap.set(key, []);
+                      generatedMap.get(key).push({ id: p.id, title: t, start });
+                  } else {
+                      existingMap.set(key, { id: p.id, empty });
+                  }
               });
               hasMore = resp.has_more; cursor = resp.next_cursor;
           }
       }
 
-      const created = []; const skipped = []; const patched = [];
+      const created = []; const skipped = []; const patched = []; const removed = [];
+      const createdRanges = []; // 덮어쓰기: 새로 만든 휴일 기간
+      const trash = async (old) => {
+          try {
+              await notion.pages.update({ page_id: old.id, archived: true }); // 노션 휴지통으로 이동
+              removed.push(old.title);
+          } catch (e) {
+              logs.push(`❌ 기존 ${old.title} 삭제 실패: ${handleError('holidays.archive', e)}`);
+          }
+      };
       for (let i = 0; i < items.length; i += 3) {
           const batch = items.slice(i, i + 3);
           await Promise.all(batch.map(async (it) => {
-              const existing = existingMap.get(it.t);
+              const key = itemKey(it.t, it.s);
+              const olds = generatedMap.get(key) || [];
+              const existing = olds.length === 0 ? existingMap.get(key) : null;
               if (existing) {
                   skipped.push(it.t);
                   // 이미 있는 항목인데 관계 속성이 비어있으면 그것만 채워준다.
@@ -669,6 +764,10 @@ module.exports = async (req, res) => {
                       icon: iconFor(it.t, it.cat)
                   });
                   created.push(it.t);
+                  if (it.cat === 'holiday') createdRanges.push([it.s, it.e || it.s]);
+                  // 새 항목이 만들어진 것만 옛 항목을 지운다 (실패하면 옛 것이 남는다)
+                  for (const old of olds) await trash(old);
+                  generatedMap.delete(key);
               } catch (e) {
                   logs.push(`❌ ${it.t} 생성 실패: ${handleError('holidays.create', e)}`);
               }
@@ -676,8 +775,17 @@ module.exports = async (req, res) => {
           await new Promise(r => setTimeout(r, 200));
       }
 
+      // 따로 있던 '대체공휴일' 항목: 새 휴일 기간 안에 들어간 것만 지운다
+      for (const [key, olds] of generatedMap) {
+          if (!key.startsWith('대체공휴일')) continue;
+          for (const old of olds) {
+              if (createdRanges.some(([s, e]) => old.start >= s && old.start <= e)) await trash(old);
+          }
+      }
+      if (overwrite) logs.push(`🗑️ 기존 생성 항목 ${removed.length}개를 노션 휴지통으로 옮겼습니다.`);
+
       logs.push(`생성 ${created.length}개 / 건너뜀(이미 있음) ${skipped.length}개 / Contents·Backup·Year·Month·Week Check 보정 ${patched.length}개`);
-      res.status(200).json({ success: true, message: `${targetYear}년: 생성 ${created.length} / 스킵 ${skipped.length} / 보정 ${patched.length}`, logs, created, skipped, patched, verified });
+      res.status(200).json({ success: true, message: `${targetYear}년: 생성 ${created.length} / 스킵 ${skipped.length} / 보정 ${patched.length}`, logs, created, skipped, patched, removed, verified });
   } catch (err) {
       res.status(500).json({ success: false, error: handleError('holidays', err) });
   }

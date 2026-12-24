@@ -228,10 +228,13 @@
             <div class="card">
                 <h3 style="margin-top: 0;">Personal Master DB에 자동 생성</h3>
                 <p style="font-size: 12px; color: var(--text-sub); line-height: 1.6; margin: 0 0 10px;">
-                    지정한 연도의 <b>법정공휴일</b>(빨간 달력, Holiday 뱃지) · <b>기타기념일</b>(파란 달력, 제헌절/식목일/어버이날/할로윈 등) · <b>24절기+한식</b>(노란 orbit)을
+                    지정한 연도의 <b>법정공휴일</b>(빨간 달력, Holiday 뱃지) · <b>기타기념일</b>(파란 달력, 식목일/어버이날/할로윈 등) · <b>24절기+한식</b>(노란 orbit)을
                     Schedule 날짜와 함께 생성합니다. 이미 같은 제목이 그 해에 있으면 건너뜁니다(중복 생성 안 됨).
                 </p>
                 <button class="btn btn-primary" title="선택한 연도의 법정공휴일·기념일·24절기를 Personal Master DB에 생성합니다. 설날·추석·부처님오신날처럼 음력 기반 날짜는 확인된 연도만 정확하게 생성됩니다." onclick="runHolidayGenerate()">이 연도 자동 생성</button>
+                <label style="display:flex; align-items:center; gap:6px; font-size:12px; margin-top:8px; cursor:pointer;">
+                    <input type="checkbox" id="holidayOverwrite" style="width:auto; margin:0;"> 기존 공휴일 지우고 새로 만들기
+                </label>
                 <div id="holiday-status" style="font-size:12px; font-weight:600; text-align:center; margin-top: 6px;"></div>
             </div>
             <div class="card" style="padding: 10px 14px;">
@@ -274,7 +277,7 @@
     </div>
 
     <script>
-        const CURRENT_WIDGET_VERSION = "v1.0.0";
+        const CURRENT_WIDGET_VERSION = "v1.0.1";
 
         // ✨ 노션에서 쿼리 파라미터(?key=)를 해시(#key=)로 변환하거나 잘라먹는 경우를 대비해 두 가지 방식 모두 지원
         const urlParams = new URLSearchParams(window.location.search);
@@ -716,6 +719,9 @@
 
         async function runHolidayGenerate() {
             const year = document.getElementById('holidayYear').value;
+            const overwriteBox = document.getElementById('holidayOverwrite');
+            const overwrite = overwriteBox.checked;
+            if (overwrite && !confirm(`${year}년에 이 생성기로 만든 공휴일·기념일·절기를 노션 휴지통으로 옮기고 새로 만듭니다.\n그 페이지에 적은 메모나 바꾼 속성은 새 페이지로 옮겨지지 않습니다. (휴지통에서 30일 안에 복구 가능)\n직접 만든 일정은 지우지 않습니다. 계속할까요?`)) return;
             const statusDiv = document.getElementById('holiday-status');
             document.getElementById('history-container-holiday').style.display = 'block';
             document.getElementById('logBox-holiday').classList.add('active');
@@ -724,7 +730,8 @@
             const logBox = document.getElementById('logBox-holiday');
             logBox.innerText = `🚀 ${year}년 공휴일/기념일/24절기 생성 요청 중...\n(중복 확인 포함이라 몇 초 걸릴 수 있습니다)\n\n`;
             try {
-                const data = await fetchJsonSafe(`/api/holidays?year=${year}&key=${secretKey}`);
+                const data = await fetchJsonSafe(`/api/holidays?year=${year}&key=${secretKey}${overwrite ? '&overwrite=1' : ''}`, overwrite ? { method: 'POST' } : undefined);
+                if (data.success) overwriteBox.checked = false;
                 if (data.success) {
                     logBox.innerText += (data.logs || []).join('\n') + `\n\n✅ ${data.message}`;
                     statusDiv.innerText = "✅ 완료!"; statusDiv.style.color = "var(--success-text)";
