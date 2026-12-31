@@ -135,6 +135,30 @@ function hasProgress(props) {
     return !!(p && ((p.relation && p.relation.length > 0) || p.has_more));
 }
 
+// Progress relation 에 걸린 Progress 항목이 "전부" Sort=Done 이면 true (끝났거나 폐기된 프로젝트에 걸린 일정).
+//   Progress 관계에는 페이지 ID 만 오므로 Progress 항목을 한 번 조회해 Sort 를 읽는다 (같은 실행 안에서는 cache(Map)로 한 번만).
+//   Done 이 아닌 것이 하나라도 있거나, 조회 실패·Sort 없음·25개 초과(has_more)·Progress 없음이면 false = 예전처럼 진행 중으로 본다(안전한 쪽).
+//   ※ calculateTaskRange/linkCore 에서는 쓰지 않는다. Chain 루프(Final Update 확인 다음)와 Ongoing 블록에서만 호출.
+async function isProgressAllDone(notion, props, cache) {
+    const k = Object.keys(props).find(k => k.toLowerCase() === 'progress');
+    const p = k ? props[k] : null;
+    if (!p || p.has_more || !p.relation || p.relation.length === 0) return false;
+    for (const r of p.relation) {
+        let done = cache.get(r.id);
+        if (done === undefined) {
+            try {
+                const page = await notion.pages.retrieve({ page_id: r.id });
+                const sortKey = Object.keys(page.properties || {}).find(k => k.toLowerCase() === 'sort');
+                const sort = sortKey ? page.properties[sortKey] : null;
+                done = !!(sort && sort.select && sort.select.name === 'Done');
+            } catch (e) { done = false; }
+            cache.set(r.id, done);
+        }
+        if (!done) return false;
+    }
+    return true;
+}
+
 // =====================================================================
 // calculateTaskRange - Today > ipr Calendar > Final Update > Schedule
 // =====================================================================
@@ -289,7 +313,10 @@ async function getOrSearchDbId(notion, envId, keyword) {
         const res = await notion.search({ filter: { property: 'object', value: 'database' } });
         const matched = res.results.find(db => {
             const rawTitle = (db.title || []).map(t => t.plain_text).join('');
-            return rawTitle.replace(/20\d\d_Store/gi, '').trim().toLowerCase().includes(keyword.toLowerCase());
+            const title = rawTitle.replace(/20\d\d_Store/gi, '').trim().toLowerCase();
+            // Finance 가 아닌 DB를 찾을 때 'Finance Weekly Archive' 같은 제목은 건너뛴다. (같이 고칠 곳: cron·generate·timeline)
+            if (title.includes('finance') && !keyword.toLowerCase().includes('finance')) return false;
+            return title.includes(keyword.toLowerCase());
         });
         return matched ? matched.id : null;
     } catch (e) { return null; }
@@ -426,6 +453,8 @@ async function executeSync(params) {
   }
 
   const tasksToSync = [];
+  // Progress 항목의 "전부 Done 인가" 조회 결과 (Chain·Ongoing 에서 공용, 이번 실행 안에서만 사용)
+  const progressDoneCache = new Map();
   let minRefDate = queryStart;
   let maxRefDate = queryEnd;
   const searchStart = DateTime.fromISO(queryStart).minus({ days: 7 }).toISODate();
@@ -574,6 +603,10 @@ async function executeSync(params) {
                   const fProp = fKey ? ciProps[fKey] : null;
                   const cfRange = getSafeDateRange(fProp);
                   if (cfRange && cfRange.start) { debugLog(`    [Chain skip] ${ciTitle}: Final Update 있음(${cfRange.start})`); continue; }
+
+                  // Progress 가 전부 Sort=Done(끝났거나 폐기된 프로젝트)이면 진행 중이 아니므로 체인 제외.
+                  //   가드: Done 이 아닌 Progress 가 하나라도 있거나 조회 실패·Progress 없음이면 기존 동작 그대로 (isProgressAllDone 이 false).
+                  if (await isProgressAllDone(notion, ciProps, progressDoneCache)) { debugLog(`    [Chain skip] ${ciTitle}: Progress 가 모두 Done`); continue; }
 
                   ci._chainRange = {
                       start: ciSchedRange.start,
@@ -764,12 +797,17 @@ async function executeSync(params) {
                         if (bProp && bProp.relation && bProp.relation.length > 0) {
                             const hasRecentBackup = bProp.relation.some(r => recentDailyIdSet.has(r.id));
                             if (hasRecentBackup) {
-                                linkTargetRange = {
-                                    ...linkTargetRange,
-                                    end: todayISO,
-                                    isActiveToday: true,
-                                    detectReason: 'Ongoing'
-                                };
+                                // Progress 가 전부 Sort=Done(끝났거나 폐기된 프로젝트)이면 진행 중이 아니므로 늘리지 않는다.
+                                if (await isProgressAllDone(notion, item.properties, progressDoneCache)) {
+                                    debugLog(`  [Ongoing skip] ${title}: Progress 가 모두 Done → 오늘까지 늘리지 않음`);
+                                } else {
+                                    linkTargetRange = {
+                                        ...linkTargetRange,
+                                        end: todayISO,
+                                        isActiveToday: true,
+                                        detectReason: 'Ongoing'
+                                    };
+                                }
                             }
                         }
                     }

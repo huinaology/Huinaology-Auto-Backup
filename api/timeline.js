@@ -13,7 +13,10 @@ async function getOrSearchDbId(notion, envId, keyword) {
         const res = await notion.search({ filter: { property: 'object', value: 'database' } });
         const matched = res.results.find(db => {
             const rawTitle = (db.title || []).map(t => t.plain_text).join('');
-            return rawTitle.replace(/20\d\d_Store/gi, '').trim().toLowerCase().includes(keyword.toLowerCase());
+            const title = rawTitle.replace(/20\d\d_Store/gi, '').trim().toLowerCase();
+            // Finance 가 아닌 DB를 찾을 때 'Finance Weekly Archive' 같은 제목은 건너뛴다. (같이 고칠 곳: cron·generate·timeline)
+            if (title.includes('finance') && !keyword.toLowerCase().includes('finance')) return false;
+            return title.includes(keyword.toLowerCase());
         });
         return matched ? matched.id : null;
     } catch (e) { return null; }

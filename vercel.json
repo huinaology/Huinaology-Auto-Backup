@@ -57,6 +57,14 @@
     {
       "path": "/api/timeline?mode=auto",
       "schedule": "5 22 * * *"
+    },
+    {
+      "path": "/api/weather?action=run",
+      "schedule": "20 22 * * *"
+    },
+    {
+      "path": "/api/weather?action=run",
+      "schedule": "20 1 * * *"
     }
   ],
   "headers": [

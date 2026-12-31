@@ -36,6 +36,8 @@ async function getOrSearchDbId(notion, envId, keyword) {
         const matched = res.results.find(db => {
             const rawTitle = (db.title || []).map(t => t.plain_text).join('');
             const cleanTitle = rawTitle.replace(/20\d\d_Store/gi, '').trim().toLowerCase();
+            // Finance 가 아닌 DB를 찾을 때 'Finance Weekly Archive' 같은 제목은 건너뛴다. (같이 고칠 곳: cron·generate·timeline)
+            if (cleanTitle.includes('finance') && !keyword.toLowerCase().includes('finance')) return false;
             return cleanTitle.includes(keyword.toLowerCase());
         });
         return matched ? matched.id : null;

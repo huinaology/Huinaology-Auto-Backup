@@ -1,0 +1,104 @@
+# 위젯 한 번 클릭 업데이트
+# 사용: 내 GitHub 저장소 → Actions 탭 → "위젯 업데이트" → Run workflow
+# 하는 일: 원본(판매) 저장소의 최신 위젯 코드로 아래 목록의 파일만 덮어쓰고, 바뀐 게 있을 때만 저장(커밋)합니다. 저장하면 Vercel이 자동으로 다시 배포합니다.
+# 건드리지 않는 것: 노션 토큰·비밀번호·환경변수(Vercel에 있음), headers 폴더(내 헤더 이미지), 이 파일(.github 폴더)
+# 주의: 목록의 파일을 직접 고쳐 쓰셨다면 원본 내용으로 바뀝니다. 되돌리려면 GitHub의 그 커밋에서 Revert 하세요.
+# 이 파일은 외부 액션을 쓰지 않습니다(git 명령만 사용). 새 secret도 필요 없습니다(GitHub가 자동으로 주는 토큰만 사용).
+name: 위젯 업데이트
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "원본 버전이 더 낮아도 덮어쓰기 (보통은 꺼 두세요)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: widget-update
+  cancel-in-progress: false
+
+env:
+  # 원본 주소는 여기 한 곳에만 있습니다(시험할 때만 바꾸세요).
+  UPSTREAM_URL: https://github.com/huinaology/Huinaology-Auto-Backup.git
+  UPSTREAM_BRANCH: main
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 최신 위젯 코드로 업데이트
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+
+          # 덮어쓰는 위젯 코드 목록 (이 밖의 파일은 건드리지 않음)
+          DIRS="api lib"
+          FILES="index.html vercel.json package.json README.md CHANGELOG.md LICENSE"
+
+          SERVER="${GITHUB_SERVER_URL:-https://github.com}"
+          MINE_URL="${SERVER}/${GITHUB_REPOSITORY}.git"
+          BRANCH="${GITHUB_REF_NAME}"
+          case "$BRANCH" in *[!A-Za-z0-9._/-]*|"") echo "::error::브랜치 이름이 올바르지 않습니다."; exit 1;; esac
+          if [ "$MINE_URL" = "$UPSTREAM_URL" ]; then echo "::error::원본 저장소에서는 실행하지 않습니다."; exit 1; fi
+
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$AUTH"
+
+          UP="$RUNNER_TEMP/upstream"
+          MINE="$RUNNER_TEMP/mine"
+          rm -rf "$UP" "$MINE"
+          git clone --quiet --depth 1 --branch "$UPSTREAM_BRANCH" "$UPSTREAM_URL" "$UP"
+          UP_SHA="$(git -C "$UP" rev-parse --short HEAD)"
+
+          # 원본이 맞는지 확인 (위젯 저장소가 아니면 중단)
+          grep -q '"name": *"notion-cron"' "$UP/package.json" || { echo "::error::원본이 위젯 저장소가 아닙니다. 아무것도 바꾸지 않았습니다."; exit 1; }
+          [ -f "$UP/index.html" ] && [ -f "$UP/api/cron.js" ] || { echo "::error::원본에 위젯 파일이 없습니다. 아무것도 바꾸지 않았습니다."; exit 1; }
+
+          git -c "http.extraheader=AUTHORIZATION: basic $AUTH" clone --quiet --depth 1 --branch "$BRANCH" "$MINE_URL" "$MINE"
+
+          ver() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/package.json" | head -n 1; }
+          OLD="$(ver "$MINE")"; NEW="$(ver "$UP")"
+          echo "내 저장소 v${OLD:-?} / 원본 v${NEW:-?} (원본 커밋 $UP_SHA)"
+          if [ -n "$OLD" ] && [ -n "$NEW" ] && [ "$OLD" != "$NEW" ] && [ "$(printf '%s\n%s\n' "$NEW" "$OLD" | sort -V | head -n 1)" = "$NEW" ] && [ "$FORCE" != "true" ]; then
+            echo "::error::원본(v$NEW)이 내 저장소(v$OLD)보다 낮은 버전이라 중단했습니다. 정말 덮어쓰려면 force 를 켜고 다시 실행하세요."
+            exit 1
+          fi
+
+          CHANGED_PATHS=""
+          for d in $DIRS; do
+            if [ -d "$UP/$d" ]; then mkdir -p "$MINE/$d"; cp -R "$UP/$d/." "$MINE/$d/"; CHANGED_PATHS="$CHANGED_PATHS $d"; fi
+          done
+          for f in $FILES; do
+            if [ -f "$UP/$f" ]; then cp "$UP/$f" "$MINE/$f"; CHANGED_PATHS="$CHANGED_PATHS $f"; fi
+          done
+
+          cd "$MINE"
+          git config core.autocrlf false
+          # shellcheck disable=SC2086
+          git add -A -- $CHANGED_PATHS
+          if git diff --cached --quiet; then
+            echo "이미 최신입니다. 바뀐 것이 없어 저장하지 않았습니다."
+            [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "이미 최신입니다 (v${OLD:-?}). 저장하지 않았습니다." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "바뀌는 파일:"
+          git diff --cached --name-status
+          # Vercel 무료(Hobby) 플랜은 저장한 사람이 본인 계정이어야 배포하므로, 실행한 사람 이름으로 저장합니다.
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git commit --quiet -m "위젯 업데이트: v${OLD:-?} → v${NEW:-?} (원본 ${UP_SHA})"
+          git -c "http.extraheader=AUTHORIZATION: basic $AUTH" push --quiet origin "HEAD:refs/heads/$BRANCH"
+          echo "저장했습니다. 잠시 뒤 Vercel이 자동으로 다시 배포합니다."
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            { echo "### 위젯을 v${NEW:-?} 로 업데이트했습니다 (이전 v${OLD:-?})"; echo; echo '```'; git show --name-status --format= HEAD; echo '```'; echo; echo "Vercel 배포가 1~2분 안에 시작되지 않으면 Vercel의 Deployments에서 Redeploy 하세요."; } >> "$GITHUB_STEP_SUMMARY"
+          fi

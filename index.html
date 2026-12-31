@@ -10,7 +10,7 @@
             --bg-color: #F7F3FC; --accent-color: #F4C2D7; --accent-hover: #E0B0C5; --secondary-accent: #DCD0FF;
             --text-main: #6D6373; --text-sub: #A89FAA; --border-color: #EBE0F5; --card-bg: #FFFFFF;
             --main-bg: #FFF; --success-bg: #E3F6F3; --success-text: #2D8B7E; --fail-bg: #FBE8E8;
-            --fail-text: #C55353; --warn-bg: #FFF3E0; --warn-text: #E65100; --log-bg: #2D2D2D; --log-text: #E0E0E0;
+            --step-btn-bg: #2D8B7E; --fail-text: #C55353; --warn-bg: #FFF3E0; --warn-text: #E65100; --log-bg: #2D2D2D; --log-text: #E0E0E0;
         }
 
         [data-theme="dark"] {
@@ -45,9 +45,9 @@
         
         .db-checkboxes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
         .db-checkboxes label { display: flex; align-items: center; gap: 3px; cursor: pointer; color: var(--text-sub); background: var(--bg-color); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 11px; font-weight: 600; transition: all 0.3s ease; }
-        .db-checkboxes label:hover { border-color: var(--accent-color); background: #FFF; color: var(--accent-color); }
+        .db-checkboxes label:hover { border-color: var(--accent-color); background: var(--card-bg); color: var(--accent-color); }
         .db-icon { width: 15px; height: 15px; vertical-align: middle; }
-        .header-inline select { padding: 4px 8px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border-color); color: var(--text-main); background: #FFF; }
+        .header-inline select { padding: 4px 8px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border-color); color: var(--text-main); background: var(--card-bg); }
         
         h3 { font-size: 12px; margin: 0 0 12px 0; color: var(--text-sub); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
         .card { background: var(--card-bg); padding: 16px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03); border: 1px solid var(--border-color); margin-bottom: 14px; transition: 0.2s; }
@@ -59,11 +59,12 @@
         input[type="checkbox"] { accent-color: var(--accent-color); }
         .date-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; width: 100%; }
         input[type="date"] { flex: 1 1 120px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 12px; color: var(--text-main); background: #FFFAFA; font-family: inherit; }
+        [data-theme="dark"] input[type="date"] { background: var(--card-bg); color-scheme: dark; }
         
         .btn { width: 100%; padding: 10px 12px; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; margin-bottom: 8px; letter-spacing: -0.3px; word-break: keep-all; white-space: normal; height: auto; line-height: 1.4; }
         .btn-primary { background-color: var(--accent-color); color: var(--btn-text, white); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
         .btn-primary:hover { background-color: var(--accent-hover); color: var(--btn-text-hover, white); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
-        .btn-secondary { background-color: white; border: 2px solid var(--secondary-accent); color: var(--text-main); }
+        .btn-secondary { background-color: var(--card-bg); border: 2px solid var(--secondary-accent); color: var(--text-main); }
         .btn-secondary:hover { background-color: var(--bg-color); border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
         .btn-warn { background-color: var(--warn-bg); border: 1px solid #FFCC80; color: var(--warn-text); }
         .btn-toggle { background: transparent; color: var(--text-sub); display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 4px; font-size: 12px; border: none; cursor: pointer; font-weight: 600; }
@@ -71,6 +72,21 @@
         
         .history-list { margin-top: 10px; border-top: 1px dashed var(--border-color); padding-top: 10px; }
         .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 11px; color: var(--text-sub); }
+        .wx-row { display: flex; gap: 6px; margin-bottom: 8px; }
+        .wx-in { flex: 1 1 0; min-width: 0; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 12px; color: var(--text-main); background: var(--card-bg); font-family: inherit; }
+        .wx-btn { width: auto; flex-shrink: 0; margin-bottom: 0; padding: 8px 14px; }
+        .wx-note { font-size: 11px; color: var(--text-sub); line-height: 1.5; margin-bottom: 8px; word-break: keep-all; white-space: pre-line; }
+        .wx-note.warn { color: var(--warn-text); }
+        .wx-item { display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-main); font-size: 12px; cursor: pointer; font-family: inherit; }
+        .wx-item:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .wx-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .wx-sw { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-main); cursor: pointer; flex-shrink: 0; }
+        .wx-sw input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
+        .wx-prop { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .wx-prop[hidden], #wx-body[hidden] { display: none; }
+        .wx-prop .wx-note { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+        .wx-credit { font-size: 10px; color: var(--text-sub); line-height: 1.5; margin-top: 10px; }
+        .wx-credit a { color: inherit; }
         .badge { padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; }
         .success { background: var(--success-bg); color: var(--success-text); } .fail { background: var(--fail-bg); color: var(--fail-text); }
         
@@ -170,8 +186,8 @@
                 </div>
                 <div class="card" style="margin-bottom: 0;">
                     <h3 style="color: var(--success-text); margin-top: 0; margin-bottom: 10px;">STEP 2. 뼈대 계층 자동 연결</h3>
-                    <button class="btn btn-primary" style="background-color: var(--success-text);" title="생성된 Monthly 페이지들을 상위 Year 페이지에 연결하고, 이전/다음 달(Last/Next Month) 링크도 이어줍니다." onclick="runLinker('year_month')">1. Month ↔ Year 계층 연결</button>
-                    <button class="btn btn-primary" style="background-color: var(--success-text);" title="생성된 Weekly 페이지들을 해당 Year·Month 페이지에 연결하고, 이전/다음 주(Last/Next Week) 링크도 이어줍니다." onclick="runWeeksLinker()">2. Week ↔ Year/Month 연결</button>
+                    <button class="btn btn-primary" style="background-color: var(--step-btn-bg);" title="생성된 Monthly 페이지들을 상위 Year 페이지에 연결하고, 이전/다음 달(Last/Next Month) 링크도 이어줍니다." onclick="runLinker('year_month')">1. Month ↔ Year 계층 연결</button>
+                    <button class="btn btn-primary" style="background-color: var(--step-btn-bg);" title="생성된 Weekly 페이지들을 해당 Year·Month 페이지에 연결하고, 이전/다음 주(Last/Next Week) 링크도 이어줍니다." onclick="runWeeksLinker()">2. Week ↔ Year/Month 연결</button>
                     <button class="btn btn-warn" style="background-color: #26A69A; color: white; border: none; margin-bottom: 0;" title="선택한 연도의 Daily 페이지들을 해당 Month·Week 페이지에 1~12월 순서대로 연결합니다. 페이지 수가 많아 시간이 오래 걸릴 수 있어요." onclick="runAllInOneLinker()">✨ 3. Daily 대량 연결</button>
                     <div style="margin-top:10px; text-align:center;">
                         <div id="gen-status" style="font-size:12px; font-weight:600;"></div>
@@ -204,7 +220,7 @@
                 </div>
                 <div class="card" style="margin-bottom: 0;">
                     <h3>Bulk Create (월별 순차 생성)</h3>
-                    <button class="btn btn-primary" style="background-color: var(--success-text);" title="선택한 연도의 1~12월 전체에 대해 매일 24시간 타임라인을 생성합니다. 페이지 수가 많아 시간이 오래 걸릴 수 있어요." onclick="runTimelineYear()">✨ 1년치 생성 (12개월)</button>
+                    <button class="btn btn-primary" style="background-color: var(--step-btn-bg);" title="선택한 연도의 1~12월 전체에 대해 매일 24시간 타임라인을 생성합니다. 페이지 수가 많아 시간이 오래 걸릴 수 있어요." onclick="runTimelineYear()">✨ 1년치 생성 (12개월)</button>
                     <div id="tl-month-btns" class="grid-4" style="margin-top:6px;"></div>
                     <div style="margin-top:10px; text-align:center;">
                         <div id="tl-status" style="font-size:12px; font-weight:600;"></div>
@@ -250,7 +266,7 @@
             
             <div class="card" style="padding: 20px; text-align: center;">
                 <div style="font-size: 11px; color: var(--text-sub); margin-bottom: 4px;">현재 설치된 버전</div>
-                <div style="font-weight: 800; font-size: 20px; margin-bottom: 12px; color: var(--text-main);" id="currentVersionText">v1.0.0</div>
+                <div style="font-weight: 800; font-size: 20px; margin-bottom: 12px; color: var(--text-main);" id="currentVersionText">v1.1.0</div>
                 
                 <div id="versionCheckContainer" style="margin-bottom: 14px;">
                     <div style="display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--success-bg); color: var(--success-text);">
@@ -273,11 +289,51 @@
                 <div id="db-check-results" style="margin-top: 10px; font-size: 11px; background: var(--bg-color); padding: 10px; border-radius: 8px; display: none;"></div>
             </div>
 
+            <div class="card" id="weather-card" style="margin-top: 14px; text-align: left;">
+                <div class="wx-head">
+                    <h3 style="margin: 0; color: var(--accent-hover);">🌤️ 날씨 자동 입력</h3>
+                    <label class="wx-sw" title="켜면 매일 아침 저장한 지역의 오늘 날씨가 Daily 페이지에 자동으로 들어갑니다. 기본은 꺼짐입니다."><input type="checkbox" id="wx-on" onchange="wxToggle()"> 켜기</label>
+                </div>
+                <div id="wx-state" class="wx-note"></div>
+                <div id="wx-body" hidden>
+                <div id="wx-cron" class="wx-note warn" hidden>⚠️ 예약 실행이 오지 않고 있어요. Vercel → 이 프로젝트 → Observability → Schedules → Cron Jobs 에서 켜져 있는지 확인해 주세요.</div>
+                <div id="wx-data" class="wx-note warn" hidden></div>
+                <div class="wx-prop" id="wx-prop" hidden>
+                    <div id="wx-prop-text" class="wx-note"></div>
+                    <button class="btn btn-secondary wx-btn" id="wx-add-btn" title="Daily DB에 Weather Text(텍스트) 속성 하나를 추가합니다. 다른 속성은 건드리지 않습니다." onclick="wxAddProp()" hidden>추가</button>
+                    <button class="btn btn-secondary wx-btn" id="wx-check-btn" title="Daily DB의 Weather Text 속성을 다시 점검합니다." onclick="wxStatus()">점검</button>
+                </div>
+                <div class="wx-row">
+                    <input type="text" id="wx-q" class="wx-in" maxlength="60" placeholder="지역 이름 (예: 서울, 제주시)" onkeydown="if(event.key==='Enter')wxSearch()">
+                    <button class="btn btn-secondary wx-btn" id="wx-search-btn" title="이름으로 지역을 찾아 목록을 보여 줍니다." onclick="wxSearch()">검색</button>
+                </div>
+                <div id="wx-results"></div>
+                <div class="wx-row">
+                    <input type="text" id="wx-tz" class="wx-in" list="wx-tz-list" maxlength="64" placeholder="시간대 (예: Asia/Seoul)" title="그 지역의 '오늘' 날짜를 정하는 시간대입니다.">
+                    <datalist id="wx-tz-list"></datalist>
+                </div>
+                <details style="margin-bottom: 8px;">
+                    <summary style="font-size: 12px; color: var(--text-sub); cursor: pointer; margin-bottom: 8px;">좌표 직접 입력</summary>
+                    <div class="wx-row">
+                        <input type="text" id="wx-lat" class="wx-in" inputmode="decimal" placeholder="위도 (예: 37.5665)">
+                        <input type="text" id="wx-lon" class="wx-in" inputmode="decimal" placeholder="경도 (예: 126.9780)">
+                    </div>
+                    <div class="wx-row">
+                        <input type="text" id="wx-label" class="wx-in" maxlength="80" placeholder="표시 이름 (선택)">
+                        <button class="btn btn-secondary wx-btn" title="입력한 좌표와 시간대를 저장합니다." onclick="wxSaveManual()">저장</button>
+                    </div>
+                </details>
+                <button class="btn btn-secondary" id="wx-run-btn" title="저장한 지역의 오늘 날씨를 Daily 페이지의 Weather Text 칸에 지금 넣습니다. 이미 글이 있으면 그대로 둡니다." onclick="wxRun()">오늘 날씨 넣기</button>
+                <div id="wx-msg" class="wx-note" style="margin: 0;"></div>
+                <div class="wx-credit">Based on data from <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (<a href="https://data.norge.no/nlod/en/2.0/" target="_blank" rel="noopener">NLOD 2.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · 지역 검색 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<span id="wx-credit-kr" hidden> · 미세먼지 출처: 환경부·한국환경공단(에어코리아, 확정 전 실측값) · 기상특보 출처: 기상청 (<a href="https://www.data.go.kr/" target="_blank" rel="noopener">공공데이터포털</a>)</span></div>
+                </div>
+            </div>
+
         </div>
     </div>
 
     <script>
-        const CURRENT_WIDGET_VERSION = "v1.0.1";
+        const CURRENT_WIDGET_VERSION = "v1.1.0";
 
         // ✨ 노션에서 쿼리 파라미터(?key=)를 해시(#key=)로 변환하거나 잘라먹는 경우를 대비해 두 가지 방식 모두 지원
         const urlParams = new URLSearchParams(window.location.search);
@@ -371,6 +427,160 @@
                 if (idx >= 0 && idx < btns.length) btns[idx].classList.add('active'); 
             }
             applyTabTheme(id);
+            if (id === 'update') wxInit();
+        }
+
+        // ===== 날씨 자동 입력 (설정 탭) =====
+        // Daily DB 에 'Weather Text'(텍스트) 속성이 있고 지역을 저장해 두면, 서버가 매일 그 지역의 오늘 날씨를 넣는다 (api/weather.js).
+        let wxLoaded = false, wxResults = [];
+        const wxEl = (id) => document.getElementById(id);
+        const WX_RUN_TEXT = {
+            'created': '✅ 오늘 날씨를 넣었어요.',
+            'has-value': 'Weather Text 칸에 이미 글이 있어 그대로 두었어요.',
+            'disabled': '날씨 자동 입력이 꺼져 있어요.',
+            'no-property': 'Daily DB에 Weather Text(텍스트) 속성이 없어요. 위에서 추가해 주세요.',
+            'wrong-type': 'Weather Text 속성이 텍스트 종류가 아니에요.',
+            'wrong-name': 'Weather Text 속성 이름이 대소문자·띄어쓰기까지 똑같지 않아요.',
+            'no-region': '지역을 먼저 저장해 주세요.',
+            'no-daily-page': '오늘 날짜의 Daily 페이지가 없어요.',
+            'no-daily-db': 'Daily DB를 찾지 못했어요. DAILY_DB_ID를 확인해 주세요.',
+            'no-state-db': 'Vercel 환경변수 SYNC_STATE_DB_ID(자동백업 기록용 DB)가 필요해요.',
+            'bad-state-db': '자동백업 기록용 DB를 열 수 없어요.',
+            'too-late': '현지 시각이 낮 1시를 지나 건너뛰었어요.'
+        };
+        function wxSetNote(el, text, warn) { el.textContent = text || ''; el.classList.toggle('warn', !!warn); }
+        function wxInit() {
+            if (wxLoaded || isDemo) return;
+            wxLoaded = true;
+            const tzInput = wxEl('wx-tz');
+            try { tzInput.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
+            try {
+                const dl = wxEl('wx-tz-list');
+                (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).forEach(z => { const o = document.createElement('option'); o.value = z; dl.appendChild(o); });
+            } catch (e) { }
+            wxStatus();
+        }
+        // 서버가 돌려준 상태({ enabled, region, stateDb, property })로 카드를 다시 그린다
+        function wxRender(d) {
+            const box = wxEl('wx-state'), on = !!d.enabled;
+            wxEl('wx-on').checked = on; wxEl('wx-body').hidden = !on;
+            const lines = []; let warn = false;
+            if (d.stateDb === 'missing') { lines.push('Vercel 환경변수 SYNC_STATE_DB_ID(자동백업 기록용 DB)를 넣고 다시 배포하면 켜고 지역을 저장할 수 있어요.'); warn = true; }
+            else if (d.stateDb === 'error') { lines.push('자동백업 기록용 DB를 열 수 없어요. 노션 연결(Connections)과 제목·텍스트 속성을 확인해 주세요.'); warn = true; }
+            if (on) {
+                if (d.region) { lines.push(`📍 ${d.region.label} · ${d.region.tz}`); wxEl('wx-tz').value = d.region.tz; }
+                else if (!lines.length) lines.push('지역을 저장해 주세요.');
+            }
+            wxSetNote(box, lines.join('\n'), warn);
+            wxRenderProp(on ? d.property : null);
+            wxRenderData(d.publicData);
+            wxEl('wx-cron').hidden = !d.cronMissed; // 예약 호출이 30시간 넘게 없을 때만
+        }
+        // 공공데이터 키를 넣은 위젯만 publicData 가 온다. 정상이면 아무것도 안 보이고, 문제가 있을 때만 한 줄씩.
+        const WX_DATA_TEXT = {
+            dust: { 'apply-station': '미세먼지: 활용신청 필요 (에어코리아 측정소정보)', 'apply-air': '미세먼지: 활용신청 필요 (에어코리아 대기오염정보)', 'limit': '미세먼지: 하루 조회 한도 초과', 'fail': '미세먼지: 조회 실패' },
+            warn: { 'apply': '기상특보: 활용신청 필요 (기상청 기상특보 조회서비스)', 'limit': '기상특보: 하루 조회 한도 초과', 'fail': '기상특보: 조회 실패', 'area': '기상특보: 저장한 지역의 시·도를 확인하지 못함' }
+        };
+        function wxRenderData(st) {
+            wxEl('wx-credit-kr').hidden = !st;
+            const lines = st ? [WX_DATA_TEXT.dust[st.dust], WX_DATA_TEXT.warn[st.warn]].filter(Boolean) : [];
+            wxEl('wx-data').hidden = !lines.length;
+            wxEl('wx-data').textContent = lines.join('\n');
+        }
+        // Weather Text 속성 한 줄: 정상이면 "정상"만, 없으면 허가 버튼, 그 밖에는 안내만(추가하지 않음)
+        const WX_PROP_TEXT = {
+            'ok': '✅ Weather Text 속성 정상',
+            'missing': 'Daily DB에 Weather Text 속성이 없어요. 추가할까요?',
+            'wrong-type': 'Weather Text 속성이 텍스트 종류가 아니에요. 노션에서 종류를 텍스트로 바꿔 주세요.',
+            'wrong-name': 'Weather Text와 대소문자·띄어쓰기만 다른 속성이 있어요. 노션에서 이름을 똑같이 바꿔 주세요.',
+            'no-db': 'Daily DB를 찾지 못했어요. DAILY_DB_ID를 확인해 주세요.',
+            'unknown': '속성을 점검하지 못했어요. 잠시 후 다시 점검해 주세요.'
+        };
+        function wxRenderProp(st) {
+            const row = wxEl('wx-prop');
+            if (!st) { row.hidden = true; return; }
+            row.hidden = false;
+            wxSetNote(wxEl('wx-prop-text'), WX_PROP_TEXT[st] || WX_PROP_TEXT.unknown, st !== 'ok' && st !== 'missing');
+            wxEl('wx-add-btn').hidden = st !== 'missing';
+        }
+        async function wxStatus() {
+            const box = wxEl('wx-state');
+            try {
+                const d = await fetchJsonSafe(`/api/weather?action=status&t=${Date.now()}&key=${secretKey}`);
+                if (!d.success) { wxSetNote(box, d.error || '상태를 불러오지 못했어요.', true); return; }
+                wxRender(d);
+            } catch (e) { wxSetNote(box, e.message, true); }
+        }
+        // 켜기·끄기: 켜면 서버가 속성 상태도 함께 돌려준다(점검만, 노션에 쓰지 않음)
+        async function wxToggle() {
+            const cb = wxEl('wx-on'), on = cb.checked; cb.disabled = true;
+            try {
+                const d = await fetchJsonSafe(`/api/weather?action=toggle&on=${on ? 1 : 0}&t=${Date.now()}&key=${secretKey}`);
+                if (!d.success) { cb.checked = !on; wxSetNote(wxEl('wx-state'), d.error || '바꾸지 못했어요.', true); return; }
+                wxSetNote(wxEl('wx-msg'), '');
+                wxRender({ ...d, stateDb: 'ok' });
+            } catch (e) { cb.checked = !on; wxSetNote(wxEl('wx-state'), e.message, true); }
+            finally { cb.disabled = false; }
+        }
+        // "추가" 버튼을 누른 것이 허가다. 서버가 없을 때만 속성 하나를 만들고, 끝나면 다시 점검한다.
+        const wxAddRequest = () => fetchJsonSafe(`/api/weather?action=add-property&key=${secretKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item: 'weather-text' }) }); // 연결 상태 확인(dbCheckAddProp)도 같이 쓴다
+        async function wxAddProp() {
+            const btn = wxEl('wx-add-btn'), msg = wxEl('wx-msg'); btn.disabled = true; wxSetNote(msg, '추가 중...');
+            try {
+                const d = await wxAddRequest();
+                if (!d.success) { wxSetNote(msg, d.error || '추가하지 못했어요.', true); return; }
+                wxSetNote(msg, d.added ? '✅ Weather Text 속성을 추가했어요.' : '');
+                await wxStatus();
+            } catch (e) { wxSetNote(msg, e.message, true); }
+            finally { btn.disabled = false; }
+        }
+        async function wxSearch() {
+            const q = wxEl('wx-q').value.trim(), btn = wxEl('wx-search-btn'), out = wxEl('wx-results');
+            if (q.length < 2) { wxSetNote(wxEl('wx-msg'), '검색어를 2글자 이상 입력해 주세요.', true); return; }
+            btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 1200); // 검색 서비스 이용 조건: 초당 1회 이하
+            wxSetNote(wxEl('wx-msg'), '검색 중...'); out.textContent = '';
+            try {
+                const d = await fetchJsonSafe(`/api/weather?action=search&q=${encodeURIComponent(q)}&key=${secretKey}`);
+                if (!d.success) { wxSetNote(wxEl('wx-msg'), d.error || '검색하지 못했어요.', true); return; }
+                wxResults = d.results || [];
+                wxSetNote(wxEl('wx-msg'), wxResults.length ? '' : '결과가 없어요. 다른 이름으로 검색하거나 좌표를 직접 입력해 주세요.', !wxResults.length);
+                wxResults.forEach((r, i) => { const b = document.createElement('button'); b.className = 'wx-item'; b.textContent = r.label; b.onclick = () => wxPick(i); out.appendChild(b); });
+            } catch (e) { wxSetNote(wxEl('wx-msg'), e.message, true); }
+        }
+        let wxAsk = '';
+        function wxPick(i) {
+            const r = wxResults[i]; if (!r) return;
+            // 해외 지역인데 시간대가 한국이면 "오늘" 날짜가 어긋날 수 있으니 한 번 더 확인한다
+            if (wxEl('wx-tz').value.trim() === 'Asia/Seoul' && !/대한민국/.test(r.label) && wxAsk !== r.label) {
+                wxAsk = r.label; wxSetNote(wxEl('wx-msg'), '해외 지역인데 시간대가 Asia/Seoul이에요. 맞으면 같은 항목을 한 번 더 누르고, 아니면 시간대를 바꿔 주세요.', true); return;
+            }
+            wxAsk = ''; wxSave(r.lat, r.lon, r.label);
+        }
+        function wxSaveManual() {
+            let lat = wxEl('wx-lat').value.trim(), lon = wxEl('wx-lon').value.trim();
+            if (!lon && lat.includes(',')) { [lat, lon] = lat.split(',').map(s => s.trim()); } // "37.5665, 126.9780" 한 번에 붙여넣기
+            wxSave(lat, lon, wxEl('wx-label').value.trim());
+        }
+        async function wxSave(lat, lon, label) {
+            const msg = wxEl('wx-msg'); wxSetNote(msg, '저장 중...');
+            try {
+                const url = `/api/weather?action=save&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&tz=${encodeURIComponent(wxEl('wx-tz').value.trim())}&label=${encodeURIComponent(label || '')}&key=${secretKey}`;
+                const d = await fetchJsonSafe(url);
+                if (!d.success) { wxSetNote(msg, d.error || '저장하지 못했어요.', true); return; }
+                wxEl('wx-results').textContent = '';
+                wxSetNote(msg, '✅ 저장했어요. 다음 예약 실행부터 적용돼요.'); wxStatus();
+            } catch (e) { wxSetNote(msg, e.message, true); }
+        }
+        async function wxRun() {
+            const btn = wxEl('wx-run-btn'), msg = wxEl('wx-msg'); btn.disabled = true; wxSetNote(msg, '넣는 중...');
+            try {
+                const d = await fetchJsonSafe(`/api/weather?action=run&t=${Date.now()}&key=${secretKey}`);
+                if (!d.success) { wxSetNote(msg, d.error || '넣지 못했어요.', true); return; }
+                const st = d.result && d.result.status;
+                wxSetNote(msg, WX_RUN_TEXT[st] || '완료했어요.', st !== 'created' && st !== 'has-value');
+                if (d.result && d.result.publicData) wxStatus(); // 국내 자료 상태 줄 갱신
+            } catch (e) { wxSetNote(msg, e.message, true); }
+            finally { btn.disabled = false; }
         }
 
         function applyTabTheme(id) {
@@ -420,7 +630,10 @@
                         <div style="display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--warn-bg); color: var(--warn-text); margin-bottom: 8px;">
                             ⚠️ 새로운 버전(${latestVersion})이 있습니다!
                         </div>
-                        <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;">
+                            <a href="https://github.com/huinaology/Huinaology-Auto-Backup/blob/main/CHANGELOG.md" target="_blank" style="font-size: 11px; font-weight: 700; color: var(--accent-color); text-decoration: none; border: 1px solid var(--accent-color); padding: 4px 10px; border-radius: 6px; display: inline-block;">
+                                📋 업데이트 내역 보기
+                            </a>
                             <a href="https://github.com/huinaology/Huinaology-Auto-Backup" target="_blank" style="font-size: 11px; font-weight: 700; color: var(--accent-color); text-decoration: none; border: 1px solid var(--accent-color); padding: 4px 10px; border-radius: 6px; display: inline-block;">
                                 🔗 깃허브에서 최신 소스 확인하기
                             </a>
@@ -480,12 +693,12 @@
         // 걸리면, 브라우저에는 애매한 네트워크 에러나 JSON이 아닌 응답으로만 보인다.
         // 흔한 타임아웃 신호(504/502/503, JSON 파싱 실패)를 감지해서 "같은 버튼을
         // 다시 눌러 이어서 진행하라"는 안내로 바꿔준다. 그 외 에러는 그대로 전달한다.
-        async function fetchJsonSafe(url) {
+        async function fetchJsonSafe(url, options) {
             // 샘플 화면은 서버 호출을 절대 하지 않는다 (모든 /api 호출이 이 함수를 거친다)
             if (isDemo) throw new Error('샘플 화면에서는 서버 기능을 사용할 수 없습니다. 내 위젯 주소로 교체하면 사용할 수 있어요.');
             let res;
             try {
-                res = await fetch(url);
+                res = await fetch(url, options);
             } catch (e) {
                 throw new Error(`네트워크 요청이 중단됐습니다. 처리 시간이 길어지면서 타임아웃됐을 수 있어요 — 같은 버튼을 다시 눌러 이어서 진행해보세요. (${e.message})`);
             }
@@ -829,6 +1042,27 @@
             if (allOk) { tlLog(`\n\n🎉 완료!`, true); statusDiv.innerText = '✅ 완료!'; statusDiv.style.color = 'var(--success-text)'; saveHistory('tl', `${y}년 전체`, true); } else { statusDiv.innerText = '❌ 중단됨'; saveHistory('tl', `${y}년 전체`, false); }
         }
 
+        // 연결 상태 확인의 Weather Text 줄: 문구는 날씨 카드와 같은 표(WX_PROP_TEXT)를 쓴다. 정상이면 "정상"만, 없을 때만 추가 버튼.
+        function dbCheckRenderProp(st) {
+            const t = document.getElementById('db-check-wx-text'), btn = document.getElementById('db-check-wx-add');
+            if (!t || !btn) return;
+            t.textContent = st === 'ok' ? '✅ 정상' : (WX_PROP_TEXT[st] || WX_PROP_TEXT.unknown);
+            t.style.color = st === 'ok' ? 'var(--success-text)' : 'var(--warn-text)';
+            btn.hidden = st !== 'missing';
+        }
+        // "추가" 버튼을 누른 것이 허가다. 날씨 카드와 같은 서버 기능(add-property)을 쓰고, 돌려받은 상태로 이 줄만 다시 그린다.
+        async function dbCheckAddProp() {
+            const btn = document.getElementById('db-check-wx-add'), t = document.getElementById('db-check-wx-text');
+            btn.disabled = true; t.textContent = '추가 중...'; t.style.color = 'var(--text-sub)';
+            try {
+                const d = await wxAddRequest();
+                if (!d.success) { t.textContent = d.error || '추가하지 못했어요.'; t.style.color = 'var(--warn-text)'; return; }
+                dbCheckRenderProp(d.property);
+                if (wxLoaded) wxStatus(); // 설정 탭의 날씨 카드가 열려 있으면 같은 상태로 맞춘다
+            } catch (e) { t.textContent = e.message; t.style.color = 'var(--warn-text)'; }
+            finally { btn.disabled = false; }
+        }
+
         // 새롭게 추가된 일괄 DB 연결 체크 로직
         async function checkAllDBs() {
             const btn = document.getElementById('db-check-btn');
@@ -840,7 +1074,7 @@
             resultBox.innerHTML = '노션 서버와 통신 중입니다... (최대 10초 소요)';
 
             try {
-                const data = await fetchJsonSafe(`/api/check?t=${Date.now()}`);
+                const data = await fetchJsonSafe(`/api/check?t=${Date.now()}&key=${secretKey}`);
 
                 if (data.details && data.details.length > 0) {
                     let html = `<ul style="list-style:none; padding:0; margin:0;">`;
@@ -850,14 +1084,18 @@
                                     <strong>${item.name}</strong> : ${item.message}
                                  </li>`;
                     });
+                    // 선택 속성(Weather Text): 연결 실패와 따로 보여 준다. 없을 때만 "추가" 버튼
+                    const wxProp = (data.properties || []).find(p => p.key === 'weather-text');
+                    if (wxProp) html += `<li style="margin-bottom: 4px;"><strong>Weather Text(날씨 입력용, 선택)</strong> : <span id="db-check-wx-text"></span> <button class="btn btn-secondary wx-btn" id="db-check-wx-add" style="padding: 3px 10px; font-size: 11px;" title="Daily DB에 Weather Text(텍스트) 속성 하나를 추가합니다. 다른 속성은 건드리지 않습니다." onclick="dbCheckAddProp()" hidden>추가</button></li>`;
                     html += `</ul>`;
-                    
+
                     if (data.success) {
                         html += `<div style="margin-top: 8px; font-weight: bold; color: var(--success-text);">🎉 연결 확인 완료! (미사용 ID는 스킵되었습니다)</div>`;
                     } else {
                         html += `<div style="margin-top: 8px; font-weight: bold; color: var(--fail-text);">⚠️ 에러가 발생한 항목의 Vercel 환경 변수나 노션 연결 권한을 확인해 주세요.</div>`;
                     }
                     resultBox.innerHTML = html;
+                    if (wxProp) dbCheckRenderProp(wxProp.status);
                 } else {
                     resultBox.innerHTML = `❌ 오류: ${data.message || '응답을 받을 수 없습니다.'}`;
                 }

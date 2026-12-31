@@ -1,9 +1,22 @@
 const { Client } = require('@notionhq/client');
 const { handleError } = require('../lib/errors');
+const Schema = require('../lib/property-check');
 
 // DB 연결 테스트: 환경변수에 등록된 DB 들이 열리는지(ID·연결 허용)만 확인한다. 속성 이름은 보지 않는다.
 // (속성명 점검은 이 파일과 분리된 별도 애드온 — 구버전 사용자 가이드의 별첨 파일)
 export default async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
+    // 접근 키 검사: Notion 호출보다 먼저 하고, 거절할 때는 DB 이름·상태를 싣지 않는다.
+    // 키는 x-widget-key 머리글(데스크탑 프로그램) 또는 ?key=(위젯 화면, ASCII 가 아닌 키)로 온다.
+    const secret = process.env.WIDGET_SECRET;
+    if (!secret) {
+        return reject(res, 500, '🚨 [설정 오류] Vercel에 WIDGET_SECRET 환경 변수가 입력되지 않았습니다.');
+    }
+    if (req.headers['x-widget-key'] !== secret && req.query.key !== secret) {
+        return reject(res, 401, '⛔ 접근 권한이 없습니다. 위젯 주소의 ?key= 값(비밀번호)을 확인해 주세요.');
+    }
+
     const token = process.env.NOTION_TOKEN;
 
     if (!token) {
@@ -65,5 +78,25 @@ export default async function handler(req, res) {
         });
     }
 
-    res.status(200).json({ success: !hasError, details: results });
+    // 선택 속성(Weather Text) 점검: 읽기만 한다. 없다고 연결 실패로 보지 않는다(success 에 영향 없음).
+    // 추가는 화면의 "추가" 버튼(허가) → api/weather.js action=add-property 가 한다.
+    res.status(200).json({ success: !hasError, details: results, properties: [{ key: 'weather-text', status: await weatherTextStatus(notion) }] });
+}
+
+// 화면은 message 를, 다른 api 파일과 같은 모양을 기대하는 쪽은 error 를 읽는다.
+function reject(res, status, message) {
+    return res.status(status).json({ success: false, message, error: message });
+}
+
+// 상태: 'ok' | 'missing' | 'wrong-type' | 'wrong-name' | 'no-db' | 'unknown'(읽지 못함, 원인은 로그에만). 판정은 lib/property-check.js
+async function weatherTextStatus(notion) {
+    try {
+        const dailyDbId = await Schema.getDailyDbId(notion);
+        if (!dailyDbId) return 'no-db';
+        const db = await notion.databases.retrieve({ database_id: dailyDbId });
+        return Schema.checkProp(db.properties, Schema.ADDABLE['weather-text']).status;
+    } catch (e) {
+        handleError('check.weatherText', e);
+        return 'unknown';
+    }
 }
